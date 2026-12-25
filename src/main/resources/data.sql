@@ -1,0 +1,5 @@
+INSERT INTO employees(name,department,position) SELECT '林晨','技术部','开发工程师' FROM (SELECT 1 AS n) AS seed_row LEFT JOIN employees AS seed_existing ON seed_existing.name='林晨' WHERE seed_existing.id IS NULL;
+INSERT INTO employees(name,department,position) SELECT '周宁','行政部','行政专员' FROM (SELECT 1 AS n) AS seed_row LEFT JOIN employees AS seed_existing ON seed_existing.name='周宁' WHERE seed_existing.id IS NULL;
+INSERT INTO equipment(name,asset_no,available,location,notes) SELECT '办公笔记本','IT-001',8,'技术部仓库','标准办公设备' FROM (SELECT 1 AS n) AS seed_row LEFT JOIN equipment AS seed_existing ON seed_existing.asset_no='IT-001' WHERE seed_existing.id IS NULL;
+INSERT INTO equipment(name,asset_no,available,location,notes) SELECT '投影仪','IT-002',3,'会议室','便携投影仪' FROM (SELECT 1 AS n) AS seed_row LEFT JOIN equipment AS seed_existing ON seed_existing.asset_no='IT-002' WHERE seed_existing.id IS NULL;
+INSERT INTO knowledge(category,title,content,author) SELECT '办公规范','设备领用说明','提交设备申请并等待审核，通过后到对应地点领用。','行政部' FROM (SELECT 1 AS n) AS seed_row LEFT JOIN knowledge AS seed_existing ON seed_existing.title='设备领用说明' WHERE seed_existing.id IS NULL;
